@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <a href="{% url 'crear_libro' %}" class="btn">+ Nuevo libro</a>
+</div>
+
+<section class="card">
+    <h2>Lista de libros</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Titulo</th>
+            <th>Autor</th>
+            <th>Anio</th>
+            <th>ISBN</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for libro in libros %}
+            <tr>
+                <td>{{ libro.id }}</td>
+                <td>{{ libro.titulo }}</td>
+                <td>{{ libro.autor }}</td>
+                <td>{{ libro.anio }}</td>
+                <td>{{ libro.isbn }}</td>
+                <td>
+                    <a href="{% url 'editar_libro' libro.id %}" class="btn small">Editar</a>
+                    <a href="{% url 'eliminar_libro' libro.id %}" class="btn danger small">Eliminar</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6">No hay libros registrados.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

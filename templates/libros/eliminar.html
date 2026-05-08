@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h2>Eliminar libro</h2>
+    <p>Estas seguro que deseas eliminar <strong>{{ libro.titulo }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions">
+            <button type="submit" class="btn danger">Si, eliminar</button>
+            <a href="{% url 'lista_libros' %}" class="btn secondary">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
